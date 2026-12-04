@@ -2,7 +2,7 @@ import type { Puzzle } from '../../types.ts'
 
 const puzzle: Puzzle = {
   day: 1,
-  title: 'Day 1: Dusty Shed',
+  title: 'Dusty Shed',
   part1(_input) {
     // What do you get if you multiply together the three IDs which appear most often?
     const numberToOccurences = {} as Record<number, number>;
@@ -36,7 +36,7 @@ const puzzle: Puzzle = {
     return leastCommonIds.reduce((acc, val) => {
       return acc * val;
     }, 1);
-  },
+  },c
 }
 
 export default puzzle
