@@ -1,8 +1,16 @@
+import hljs from 'highlight.js/lib/core'
+import typescript from 'highlight.js/lib/languages/typescript'
 import { useEffect, useMemo, useState } from 'react'
 import { loadDays } from './days/load.ts'
 import { formatAnswer, formatMs, runPart, type RunResult } from './run.ts'
 import type { Puzzle } from './types.ts'
 import './App.css'
+
+hljs.registerLanguage('typescript', typescript)
+
+function highlightTypeScript(code: string): string {
+  return hljs.highlight(code, { language: 'typescript' }).value
+}
 
 type Solver = Puzzle['part1']
 
@@ -49,6 +57,10 @@ export default function App() {
   )
   const part2 = useMemo(
     () => (selected ? runPartOnce(selected.puzzle.part2, selected.input) : null),
+    [selected],
+  )
+  const solutionHtml = useMemo(
+    () => (selected ? highlightTypeScript(selected.source) : ''),
     [selected],
   )
 
@@ -109,9 +121,13 @@ export default function App() {
                 <selected.View input={selected.input} />
               </section>
             )}
-            <details className="panel input">
+            <details className="panel source input">
               <summary>Input</summary>
               <pre>{selected.input || '(empty)'}</pre>
+            </details>
+            <details className="panel source" open>
+              <summary>Solution</summary>
+              <pre><code dangerouslySetInnerHTML={{ __html: solutionHtml }} /></pre>
             </details>
           </>
         ) : (

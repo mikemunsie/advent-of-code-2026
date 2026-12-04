@@ -3,6 +3,7 @@ import type { DayView, Puzzle } from '../types.ts'
 export interface LoadedDay {
   puzzle: Puzzle
   input: string
+  source: string
   View?: DayView
 }
 
@@ -15,6 +16,11 @@ interface ViewModule {
 }
 
 const puzzleModules = import.meta.glob<PuzzleModule>('./*/index.ts', { eager: true })
+const sourceModules = import.meta.glob<string>('./*/index.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
 const inputModules = import.meta.glob<string>('./*/input.txt', {
   query: '?raw',
   import: 'default',
@@ -33,7 +39,7 @@ export function loadDays(): LoadedDay[] {
   for (const [path, mod] of Object.entries(puzzleModules)) {
     const id = dayId(path)
     if (!id) continue
-    byDay.set(id, { puzzle: mod.default, input: '' })
+    byDay.set(id, { puzzle: mod.default, input: '', source: sourceModules[path] ?? '' })
   }
 
   for (const [path, input] of Object.entries(inputModules)) {

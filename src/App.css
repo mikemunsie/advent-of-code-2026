@@ -196,7 +196,7 @@
   border: 1px solid var(--line);
 }
 
-.input summary {
+.source summary {
   cursor: pointer;
   color: var(--text-dim);
   letter-spacing: 0.08em;
@@ -204,14 +204,54 @@
   font-size: 13px;
 }
 
-.input pre {
+.source pre {
   margin: 12px 0 0;
   padding: 14px;
   overflow: auto;
-  max-height: 320px;
   background: var(--bg-sunken);
   border: 1px solid var(--line);
   white-space: pre;
+}
+
+.input pre {
+  max-height: 320px;
+}
+
+.source pre code {
+  display: block;
+}
+
+.source .hljs-keyword {
+  color: var(--gold);
+}
+
+.source .hljs-string {
+  color: var(--green);
+}
+
+.source .hljs-comment {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.source .hljs-number {
+  color: #ff9966;
+}
+
+.source .hljs-title.class_ {
+  color: #c6c6ff;
+}
+
+.source .hljs-title.function_ {
+  color: white;
+}
+
+.source .hljs-built_in {
+  color: #99ddff;
+}
+
+.source .hljs-attr {
+  color: #dddddd;
 }
 
 .empty {
