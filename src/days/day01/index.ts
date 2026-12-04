@@ -36,7 +36,7 @@ const puzzle: Puzzle = {
     return leastCommonIds.reduce((acc, val) => {
       return acc * val;
     }, 1);
-  },c
+  },
 }
 
 export default puzzle

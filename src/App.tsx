@@ -1,7 +1,27 @@
 import { useEffect, useMemo, useState } from 'react'
 import { loadDays } from './days/load.ts'
-import { formatAnswer, formatMs, runPart } from './run.ts'
+import { formatAnswer, formatMs, runPart, type RunResult } from './run.ts'
+import type { Puzzle } from './types.ts'
 import './App.css'
+
+type Solver = Puzzle['part1']
+
+// Strict Mode invokes useMemo twice in dev. Cache by solver identity so each
+// part's body runs once; a new function from HMR or a new input still recomputes.
+const partResults = new WeakMap<Solver, Map<string, RunResult>>()
+
+function runPartOnce(fn: Solver, input: string): RunResult {
+  let byInput = partResults.get(fn)
+  if (!byInput) {
+    byInput = new Map()
+    partResults.set(fn, byInput)
+  }
+  const cached = byInput.get(input)
+  if (cached) return cached
+  const result = runPart(fn, input)
+  byInput.set(input, result)
+  return result
+}
 
 const days = loadDays()
 
@@ -24,11 +44,11 @@ export default function App() {
   }, [dayNumber])
 
   const part1 = useMemo(
-    () => (selected ? runPart(selected.puzzle.part1, selected.input) : null),
+    () => (selected ? runPartOnce(selected.puzzle.part1, selected.input) : null),
     [selected],
   )
   const part2 = useMemo(
-    () => (selected ? runPart(selected.puzzle.part2, selected.input) : null),
+    () => (selected ? runPartOnce(selected.puzzle.part2, selected.input) : null),
     [selected],
   )
 
